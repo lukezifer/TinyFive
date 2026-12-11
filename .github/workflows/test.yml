@@ -1,0 +1,21 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - uses: ghdl/setup-ghdl@v1
+        with:
+          version: "6.0.0"
+          backend: mcode
+      - run: uv sync --locked
+      - run: uv run python run.py

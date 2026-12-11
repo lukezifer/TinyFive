@@ -1,0 +1,12 @@
+[project]
+name = "tiny-five"
+version = "0.1.0"
+description = "A simple RISC-V32I implementation in VHDL"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = ["vunit-hdl>=4.7.0,<5"]
+
+[tool.uv]
+package = false

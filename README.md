@@ -6,21 +6,24 @@ The implementation is a work in progress and is not yet complete. Currently the 
 
 ## Usage
 
-The code is written in VHDL 1993 and can be simulated using GHDL. The testbenches use Vunit to run the tests.
+The code is written in VHDL 1993 and can be simulated using GHDL. The testbenches use VUnit to run the tests.
 
 ### Dependencies
 
 - GHDL >= 5.0.0
-- Python 3 and Vunit >= 4.7.0
+- [uv](https://docs.astral.sh/uv/)
 - GTKWave (optional)
 
 ### Usage
 
-Run the testbenches in the `test` directory to verify the implementation with
+From the repository root, install the Python test dependencies and run the testbenches in `test` with
 
 ```bash
-python run.py
+uv sync
+uv run python run.py
 ```
+
+GHDL is a separate system dependency and must be installed before running the tests.
 
 ## Implemented Instructions
 

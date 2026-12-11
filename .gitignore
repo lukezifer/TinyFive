@@ -4,5 +4,11 @@ syn
 # vunit folder
 vunit_out
 
+# uv environment
+.venv
+
+# coverage output
+coverage
+
 # sym artifacts
 e*.o
