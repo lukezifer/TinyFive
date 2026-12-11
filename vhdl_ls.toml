@@ -1,4 +1,4 @@
-standard = "2008"
+standard = "1993"
 
 [libraries]
 lib.files = [
@@ -7,8 +7,8 @@ lib.files = [
 ]
 
 vunit_lib.files = [
-	'/usr/lib/python3.13/site-packages/vunit/vhdl/run/src/*.vhd',
-	'/usr/lib/python3.13/site-packages/vunit/vhdl/check/src/*.vhd'
+	'/usr/lib/python3.14/site-packages/vunit/vhdl/run/src/*.vhd',
+	'/usr/lib/python3.14/site-packages/vunit/vhdl/check/src/*.vhd'
 ]
 
 [lint]
