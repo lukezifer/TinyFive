@@ -19,6 +19,7 @@ library ieee;
   use work.cpu_types.all;
 
 --! Interface for Branch Compare
+--! @image html branch_cmp.svg
 
 entity branch_cmp is
   port (

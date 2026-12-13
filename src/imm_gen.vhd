@@ -17,6 +17,7 @@ library ieee;
   use ieee.numeric_std.all;
 
 --! Immediate Generation Unit Interface.
+--! @image html imm_gen.svg
 
 entity imm_gen is
   port (
@@ -42,7 +43,7 @@ begin
 
   --! Asynchronous Immediate Generation.
   --! @vhdlflow
-  immediate : process (instr_in, instr_type) is
+  immediate : process (instr_in, instr_type, regs1_in) is
 
     variable t : unsigned(32 downto 0);
 

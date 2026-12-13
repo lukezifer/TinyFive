@@ -19,6 +19,7 @@ library ieee;
   use work.cpu_types.all;
 
 --! Interface for Control Unit
+--! @image html ctrl.svg
 
 entity ctrl is
   port (

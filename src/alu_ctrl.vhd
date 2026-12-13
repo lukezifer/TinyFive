@@ -19,6 +19,7 @@ library ieee;
   use work.cpu_types.all;
 
 --! Interface for ALU Control
+--! @image html alu_ctrl.svg
 
 entity alu_ctrl is
   port (

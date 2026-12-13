@@ -15,6 +15,7 @@ library ieee;
   use ieee.numeric_std.all;
 
 --! Program Counter Interface.
+--! @image html pc.svg
 
 entity pc is
   port (

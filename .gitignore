@@ -10,5 +10,9 @@ vunit_out
 # coverage output
 coverage
 
+# generated documentation and netlist diagrams
+/doc/html/
+/doc/diagrams/netlist/
+
 # sym artifacts
 e*.o

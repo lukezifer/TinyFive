@@ -16,6 +16,7 @@ library ieee;
 
 --! Interface for Instruction Memory.
 --! The size of ROM is configurable.
+--! @image html rom.svg
 
 entity rom is
   generic (

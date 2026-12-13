@@ -19,6 +19,7 @@ library ieee;
   use work.cpu_types.all;
 
 --! Arithmetic Logic Unit Interface.
+--! @image html alu.svg
 
 entity alu is
   port (

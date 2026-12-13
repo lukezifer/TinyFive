@@ -15,6 +15,7 @@ library ieee;
   use ieee.numeric_std.all;
 
 --! Register File Interface.
+--! @image html reg.svg
 
 entity reg is
   port (

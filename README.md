@@ -25,6 +25,8 @@ uv run python run.py
 
 GHDL is a separate system dependency and must be installed before running the tests.
 
+The Makefile also provides `make test`, `make diagrams`, and `make doc` (diagrams plus Doxygen HTML in `doc/html`).
+
 ## Implemented Instructions
 
 | Name                          | Format | RV32I Base          |

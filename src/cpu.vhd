@@ -19,6 +19,7 @@ library ieee;
   use work.cpu_types.all;
 
 --! CPU Interface.
+--! @image html cpu.svg
 
 entity cpu is
   port (
@@ -35,118 +36,6 @@ end entity cpu;
 --! an Immediate Generator and a Control Unit.
 
 architecture behaviour of cpu is
-
-  --! Program Counter
-  component pc is
-    port (
-      clk     : in    std_logic;
-      rst     : in    std_logic;
-      ld      : in    std_logic;
-      en      : in    std_logic;
-      data_in : in    std_logic_vector(31 downto 0);
-      cnt     : out   std_logic_vector(31 downto 0)
-    );
-  end component pc;
-
-  --! Read Only Memory
-  component rom is
-    generic (
-      size : integer
-    );
-    port (
-      clk  : in    std_logic;
-      addr : in    std_logic_vector(7 downto 0);
-      dout : out   std_logic_vector(31 downto 0)
-    );
-  end component rom;
-
-  --! Register File
-  component reg is
-    port (
-      clk      : in    std_logic;
-      rst      : in    std_logic;
-      r_addr1  : in    std_logic_vector(4 downto 0);
-      r_addr2  : in    std_logic_vector(4 downto 0);
-      r_data1  : out   std_logic_vector(31 downto 0);
-      r_data2  : out   std_logic_vector(31 downto 0);
-      w_addr   : in    std_logic_vector(4 downto 0);
-      w_data   : in    std_logic_vector(31 downto 0);
-      w_enable : in    std_logic
-    );
-  end component reg;
-
-  --! Control Unit
-  component ctrl is
-    port (
-      opcode     : in    std_logic_vector(6 downto 0);
-      branch     : out   std_logic;
-      imm_in     : out   std_logic;
-      jump       : out   std_logic;
-      mem_read   : out   std_logic;
-      mem_to_reg : out   std_logic;
-      alu_op     : out   alu_op_enum;
-      mem_write  : out   std_logic;
-      alu_src    : out   std_logic;
-      reg_write  : out   std_logic;
-      pc_imm     : out   std_logic
-    );
-  end component ctrl;
-
-  --! ALU Control
-  component alu_ctrl is
-    port (
-      alu_op    : in    alu_op_enum;
-      instr_in  : in    std_logic_vector(31 downto 0);
-      alu_instr : out   alu_instr_enum
-    );
-  end component alu_ctrl;
-
-  --! Arithmetic Logic Unit
-  component alu is
-    port (
-      instr  : in    alu_instr_enum;
-      a_in   : in    std_logic_vector(31 downto 0);
-      b_in   : in    std_logic_vector(31 downto 0);
-      c_out  : out   std_logic_vector(31 downto 0);
-      z_flag : out   std_logic
-    );
-  end component alu;
-
-  --! Random Access Memory
-  component ram is
-    generic (
-      size : integer
-    );
-    port (
-      clk    : in    std_logic;
-      addr   : in    std_logic_vector(7 downto 0);
-      r_en   : in    std_logic;
-      w_en   : in    std_logic;
-      funct3 : in    std_logic_vector(2 downto 0);
-      din    : in    std_logic_vector(31 downto 0);
-      dout   : out   std_logic_vector(31 downto 0)
-    );
-  end component ram;
-
-  --! Immediate Generator
-  component imm_gen is
-    port (
-      instr_in      : in    std_logic_vector(31 downto 0);
-      regs1_in      : in    std_logic_vector(31 downto 0);
-      immediate_out : out   std_logic_vector(63 downto 0)
-    );
-  end component imm_gen;
-
-  --! Branch Compare
-  component branch_cmp is
-    port (
-      alu_op   : in    alu_op_enum;
-      instr_in : in    std_logic_vector(31 downto 0);
-      rs1_data : in    std_logic_vector(31 downto 0);
-      rs2_data : in    std_logic_vector(31 downto 0);
-      branch   : out   std_logic
-    );
-  end component branch_cmp;
 
   signal pc_en                : std_logic;                     --! Program Counter Enable.
   signal pc_ld                : std_logic;                     --! Program Counter Load.
@@ -179,7 +68,7 @@ architecture behaviour of cpu is
 
 begin
 
-  program_counter : component pc
+  program_counter : entity work.pc
     port map (
       clk     => clk,
       rst     => rst,
@@ -189,7 +78,7 @@ begin
       cnt     => pc_out
     );
 
-  read_only_memory : component rom
+  read_only_memory : entity work.rom
     generic map (
       size => 256
     )
@@ -199,7 +88,7 @@ begin
       dout => rom_instr
     );
 
-  registers : component reg
+  registers : entity work.reg
     port map (
       clk      => clk,
       rst      => rst,
@@ -212,7 +101,7 @@ begin
       w_enable => ctrl_reg_write
     );
 
-  control : component ctrl
+  control : entity work.ctrl
     port map (
       opcode     => rom_instr(6 downto 0),
       branch     => ctrl_branch,
@@ -227,14 +116,14 @@ begin
       pc_imm     => ctrl_pc_imm
     );
 
-  alu_control : component alu_ctrl
+  alu_control : entity work.alu_ctrl
     port map (
       alu_op    => ctrl_alu_op,
       instr_in  => rom_instr,
       alu_instr => alu_ctrl_alu_instr
     );
 
-  arithmetic_logic_unit : component alu
+  arithmetic_logic_unit : entity work.alu
     port map (
       instr  => alu_ctrl_alu_instr,
       a_in   => reg_r_data1,
@@ -243,7 +132,7 @@ begin
       z_flag => alu_z_flag
     );
 
-  random_access_memory : component ram
+  random_access_memory : entity work.ram
     generic map (
       size => 256
     )
@@ -257,14 +146,14 @@ begin
       dout   => ram_out
     );
 
-  immedaite_generate : component imm_gen
+  immedaite_generate : entity work.imm_gen
     port map (
       instr_in      => imm_gen_input,
       regs1_in      => reg_r_data1,
       immediate_out => imm_gen_output
     );
 
-  branch_compare : component branch_cmp
+  branch_compare : entity work.branch_cmp
     port map (
       alu_op   => ctrl_alu_op,
       instr_in => rom_instr(31 downto 0),

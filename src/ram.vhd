@@ -15,8 +15,8 @@ library ieee;
   use ieee.numeric_std.all;
 
 --! Random Access Memory Interface.
-
 --! The size of RAM is configurable.
+--! @image html ram.svg
 
 entity ram is
   generic (
