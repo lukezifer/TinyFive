@@ -1,0 +1,25 @@
+---
+type: codebase
+repository: /mnt/Data/workspace/risc_v_tiny
+commit: 79cacaa69aca21e2ab32334d54915f822e381756
+created: 2026-12-13T15:57
+---
+
+- (decision) Approved question 1: How does an instruction move through fetch, decode, immediate/control generation, execution, and architectural state updates?
+- (decision) Approved question 2: How do the VUnit testbenches cover individual units and end-to-end CPU behavior, and how are they run?
+- (decision) Repository fixed at commit 79cacaa69aca21e2ab32334d54915f822e381756 (79cacaa), branch master; working tree has untracked _bmad/ and it is excluded from source research.
+- (claim) ref=[1] status=unverified kind=code — The CPU's control and register inputs use ROM instruction signals; the test mux assigns cpu_instr, but the tested instruction is not wired to those consumers. src/cpu.vhd:91-117 (behaviour) @ 79cacaa; src/cpu.vhd:168-179 (test_cpu) @ 79cacaa
+- (claim) ref=[2] status=unverified kind=code — The opcode decoder has no load-opcode case; unmatched opcodes take the default path, which disables register writes. src/ctrl.vhd:51-180 (decode) @ 79cacaa
+- (claim) ref=[3] status=unverified kind=code — For AUIPC, control selects pc_imm and the CPU passes pc_out to imm_gen, which decodes bits 6:0 and defaults to zero for unmatched inputs. src/ctrl.vhd:154-166 (decode) @ 79cacaa; src/cpu.vhd:228-239 (imm_gen_src) @ 79cacaa; src/imm_gen.vhd:42-89 (immediate) @ 79cacaa
+- (claim) ref=[4] status=unverified kind=code — CPU writeback selects PC+4, immediate, RAM or ALU data, and the PC loads a target or increments by four. src/cpu.vhd:196-226 (reg_write_src, pc_src) @ 79cacaa; src/pc.vhd:45-58 (counter) @ 79cacaa
+- (claim) ref=[5] status=unverified kind=code — The VUnit runner uses VHDL-93 and registers src/*.vhd and test/*.vhd; make test invokes uv run python run.py. run.py:3-21 (VUnit.from_argv) @ 79cacaa; Makefile:38-39 (test) @ 79cacaa
+- (claim) ref=[6] status=unverified kind=code — The CPU testbench has only a named nop case and performs no assertion or check. test/tb_cpu.vhd:52-72 (test_runner) @ 79cacaa
+- (claim) ref=[7] status=unverified kind=code — Unit benches exercise ALU, decode, branches, control, immediates, PC, RAM, registers and ROM, but no CPU-level architectural assertions. test/tb_alu.vhd:52-231 (test_runner) @ 79cacaa; test/tb_alu_ctrl.vhd:41-165 (test_runner) @ 79cacaa; test/tb_branch_cmp.vhd:54-136 (test_runner) @ 79cacaa; test/tb_ctrl.vhd:76-180 (test_runner) @ 79cacaa; test/tb_imm_gen.vhd:43-129 (test_runner) @ 79cacaa; test/tb_pc.vhd:63-173 (test_runner) @ 79cacaa; test/tb_ram.vhd:81-233 (test_runner) @ 79cacaa; test/tb_reg.vhd:75-155 (test_runner) @ 79cacaa; test/tb_rom.vhd:61-79 (test_runner) @ 79cacaa
+- (claim by verifier) ref=[1] status=verified kind=code — The CPU's control and register inputs use ROM instruction signals; the test mux assigns cpu_instr, but the tested instruction is not wired to those consumers. src/cpu.vhd:91-117 (behaviour) @ 79cacaa; src/cpu.vhd:168-179 (test_cpu) @ 79cacaa
+- (claim by verifier) ref=[2] status=verified kind=code — The opcode decoder has no load-opcode case; unmatched opcodes take the default path, which disables register writes. src/ctrl.vhd:51-180 (decode) @ 79cacaa
+- (claim by verifier) ref=[3] status=verified kind=code — For AUIPC, control selects pc_imm and the CPU passes pc_out to imm_gen, which decodes bits 6:0 and defaults to zero for unmatched inputs. src/ctrl.vhd:154-166 (auipc) @ 79cacaa; src/cpu.vhd:228-239 (imm_gen_src) @ 79cacaa; src/imm_gen.vhd:42-89 (immediate) @ 79cacaa
+- (claim by verifier) ref=[4] status=verified kind=code — CPU writeback selects PC+4, immediate, RAM or ALU data, and the PC loads a target or increments by four. src/cpu.vhd:196-226 (reg_write_src, pc_src) @ 79cacaa; src/pc.vhd:45-58 (counter) @ 79cacaa
+- (claim by verifier) ref=[5] status=verified kind=code — The VUnit runner uses VHDL-93 and registers src/*.vhd and test/*.vhd; make test invokes uv run python run.py. run.py:3-21 (VUnit.from_argv) @ 79cacaa; Makefile:38-39 (test) @ 79cacaa
+- (claim by verifier) ref=[6] status=verified kind=code — The CPU testbench has only a named nop case and performs no assertion or check. test/tb_cpu.vhd:52-72 (test_runner) @ 79cacaa
+- (claim by verifier) ref=[7] status=verified kind=code — Unit benches exercise ALU, decode, branches, control, immediates, PC, RAM, registers and ROM, but no CPU-level architectural assertions. test/tb_alu.vhd:52-231 (test_runner) @ 79cacaa; test/tb_alu_ctrl.vhd:41-165 (test_runner) @ 79cacaa; test/tb_branch_cmp.vhd:54-136 (test_runner) @ 79cacaa; test/tb_ctrl.vhd:76-180 (test_runner) @ 79cacaa; test/tb_imm_gen.vhd:43-129 (test_runner) @ 79cacaa; test/tb_pc.vhd:63-173 (test_runner) @ 79cacaa; test/tb_ram.vhd:81-233 (test_runner) @ 79cacaa; test/tb_reg.vhd:75-155 (test_runner) @ 79cacaa; test/tb_rom.vhd:61-79 (test_runner) @ 79cacaa
+- (event) Closed codebase research for commit 79cacaa; all 29 citations anchored and all 7 load-bearing claims verified directly against that commit.

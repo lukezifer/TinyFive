@@ -1,3 +1,5 @@
+# Local-only build and development artifacts; do not commit.
+
 # synthesis folder
 syn
 
@@ -16,3 +18,9 @@ coverage
 
 # sym artifacts
 e*.o
+
+# BMad repository policy:
+# Commit project setup (_bmad/config.toml, _bmad/scripts/) and project-authored
+# plans/research under _bmad-output/. These paths are intentionally not ignored.
+# Personal state and generated skill renders are local-only; see nested
+# _bmad/custom/.gitignore and _bmad/render/.gitignore.
